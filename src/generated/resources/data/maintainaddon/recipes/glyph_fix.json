@@ -5,9 +5,9 @@
   "inputItems": [
     {
       "item": {
-        "item": "minecraft:dirt"
+        "item": "gtceu:lv_assembler"
       }
     }
   ],
-  "output": "an_addon:glyph_test"
+  "output": "maintainaddon:glyph_fix"
 }

@@ -1,8 +1,9 @@
-package com.example.an_addon.datagen;
+package com.jogajdosik.maintainaddon.datagen;
 
-import com.example.an_addon.ArsNouveauRegistry;
-import com.example.an_addon.ExampleANAddon;
-import com.example.an_addon.glyphs.MaintainEffect;
+import com.gregtechceu.gtceu.api.GTValues;
+import com.jogajdosik.maintainaddon.ArsNouveauRegistry;
+import com.jogajdosik.maintainaddon.GregicArsAddon;
+import com.jogajdosik.maintainaddon.glyphs.MaintainEffect;
 import com.hollingsworth.arsnouveau.api.enchanting_apparatus.EnchantingApparatusRecipe;
 import com.hollingsworth.arsnouveau.api.familiar.AbstractFamiliarHolder;
 import com.hollingsworth.arsnouveau.api.ritual.AbstractRitual;
@@ -26,11 +27,12 @@ import net.minecraft.world.level.ItemLike;
 
 import java.nio.file.Path;
 
+import static com.gregtechceu.gtceu.common.data.GTMachines.ASSEMBLER;
 import static com.hollingsworth.arsnouveau.setup.registry.RegistryHelper.getRegistryName;
 
 public class ArsProviders {
 
-    static String root = ExampleANAddon.MODID;
+    static String root = GregicArsAddon.MODID;
 
     public static class GlyphProvider extends GlyphRecipeProvider {
 
@@ -43,7 +45,9 @@ public class ArsProviders {
 
             Path output = this.generator.getPackOutput().getOutputFolder();
 
-            recipes.add(get(MaintainEffect.INSTANCE).withItem(Items.DIRT));
+            recipes.add(get(MaintainEffect.INSTANCE)
+                    .withItem(Items.DIRT));
+                    //.withItem(ASSEMBLER[GTValues.LV].getItem()));
 
             for (GlyphRecipe recipe : recipes) {
                 Path path = getScribeGlyphPath(output, recipe.output.getItem());
@@ -57,7 +61,7 @@ public class ArsProviders {
 
         @Override
         public String getName() {
-            return "Example Glyph Recipes";
+            return "Maintenance Glyph Recipe";
         }
     }
 

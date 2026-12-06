@@ -142,6 +142,22 @@ repositories {
             includeGroup 'com.gregtechceu.gtceu'
         }
     }
+    maven {
+        url "https://maven.firstdark.dev/snapshots"
+    }
+    maven {
+        url = "https://maven.tterrag.com/"
+        content {
+            includeGroup("com.tterrag.registrate")
+        }
+    }
+    maven {
+        // latvian.dev Maven (KubeJS and Rhino)
+        url = "https://maven.latvian.dev/releases"
+    }
+    maven {
+        url = "https://maven.architectury.dev"
+    }
 }
 dependencies {
     minecraft "net.minecraftforge:forge:${mc_version}-${forge_version}"
@@ -169,6 +185,10 @@ dependencies {
     annotationProcessor "org.spongepowered:mixin:0.8.5:processor"
 
     implementation fg.deobf("com.gregtechceu.gtceu:gtceu-${mc_version}:${gtm_version}")
+    implementation fg.deobf("com.lowdragmc.ldlib:ldlib-forge-${mc_version}:${ldlib_version}") {transitive = false}
+    // implementation fg.deobf("com.tterrag.registrate:Registrate:${registrate_version}")
+
+    //runtimeOnly("dev.latvian.mods:kubejs-forge:${kubejs_version}")
 }
 
 
